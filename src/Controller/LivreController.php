@@ -45,7 +45,7 @@ final class LivreController extends AbstractController
         if (!isset(self::LIVRES[$id])) {
             throw $this->createNotFoundException('Livre introuvable');
         }
-        
+
         $titre = htmlspecialchars(self::LIVRES[$id]['titre']);
         $auteur = htmlspecialchars(self::LIVRES[$id]['auteur']);
         $annee = htmlspecialchars(self::LIVRES[$id]['annee']);
@@ -56,5 +56,21 @@ final class LivreController extends AbstractController
     public function api(): Response
     {
         return $this->json(array_values(self::LIVRES));
+    }
+
+    #[Route('/{annee}', name: '_annee', requirements: ['annee' => '\d{4}'], methods: ['GET'])]
+    public function annee(int $annee): Response
+    {
+        $livres = array_filter(self::LIVRES, fn($livre) => $livre['annee'] === $annee);
+        if (empty($livres)) {
+            throw $this->createNotFoundException('Aucun livre trouvé pour ' . $annee);
+        }
+        $html = '';
+        foreach ($livres as $id => $livre) {
+            $html = $html . "<li><a href='" . $this->generateUrl('app_livre_show', ['id' => $id]) . "'>" . htmlspecialchars($livre['titre']) . "</a></li>";
+        }
+        return new Response(
+            "<html><body><h1>Livres de l'année " . htmlspecialchars($annee) . "</h1><ul>$html</ul></body></html>"
+        );
     }
 }
