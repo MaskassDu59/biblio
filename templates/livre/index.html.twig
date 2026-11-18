@@ -1,20 +1,32 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello LivreController!{% endblock %}
+{% block title %}Livres - {{ parent() }}{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    <h1>Livres ({{livres | length}})</h1>
+    <table>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Année</th>
+            <th>Catégorie</th>
+        </tr>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/Users/arthu/php-workspace/biblio/src/Controller/LivreController.php</code></li>
-        <li>Your template at <code>C:/Users/arthu/php-workspace/biblio/templates/livre/index.html.twig</code></li>
-    </ul>
-</div>
+        {% for livre in livres %}
+            <tr>
+                <td><a href="{{ path('app_livre_show', {id: livre.id}) }}">{{ livre.titre }}</a></td>
+                <td>{{livre.auteur}}</td>
+                <td>{{livre.annee}}</td>
+                <td>
+                    {% if livre.annee >= 2000 %}
+                        Récent
+                    {% elseif livre.annee >= 1950 %}
+                        Moderne
+                    {% else %}
+                        Classique
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
 {% endblock %}

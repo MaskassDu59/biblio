@@ -11,11 +11,15 @@ final class HomeController extends AbstractController
     #[Route('/', name: 'app_home')]
     public function index(): Response
     {
-        $url = $this->generateUrl('app_livre_index');
-
-        return new Response (
-            '<html><body><h1>Bibliothèque</h1><p><a href="' . $url . '">Livres</a></p></body></html>'
-        );
+        return $this->render('home/index.html.twig', [
+            'horaires' => [
+                'Lundi' => '14 h - 18 h',
+                'Mardi' => '9 h - 18 h',
+                'Mercredi' => '9 h - 18 h',
+                'Jeudi' => '',
+                'Vendredi' => '9 h - 17 h',
+            ],
+        ]);
     }
 
     #[Route('/accueil', name: 'app_accueil')]

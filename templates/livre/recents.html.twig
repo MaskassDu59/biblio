@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Livres récents{% endblock %}
+
+{% block body %}
+    <h1>Livres récents</h1>
+
+    {% for livre in livres %}
+        {% include 'livre/_carte.html.twig' with {livre: livre} %}
+    {% else %}
+        <p>Aucun livre récent.</p>
+    {% endfor %}
+{% endblock %}

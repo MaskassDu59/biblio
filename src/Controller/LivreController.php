@@ -11,32 +11,43 @@ final class LivreController extends AbstractController
 {
     private const LIVRES = [
         1 => [
+            'id' => 1,
             'titre' => 'Dune',
             'annee' => 1965,
-            'auteur' => 'Frank Herbert'
+            'auteur' => 'Frank Herbert',
+            'resume' => 'Une famille noble lutte pour la planète Arrakis.'
         ],
         2 => [
+            'id' => 2,
             'titre' => 'Persepolis',
             'annee' => 2000,
             'auteur' => 'Marjane Satrapi'
         ],
         3 => [
+            'id' => 3,
             'titre' => 'Les Misérables',
             'annee' => 1862,
             'auteur' => 'Victor Hugo'
         ],
     ];
-
     #[Route('', name: '_index', methods: ['GET'])]
     public function index(): Response
     {
-        $html = '';
-        foreach (self::LIVRES as $id => $livre) {
-            $html = $html . "<li><a href='" . $this->generateUrl('app_livre_show', ['id' => $id]) . "'>" . htmlspecialchars($livre['titre']) . "</a></li>";
-        }
-        return new Response(
-            "<html><body><h1>Livres</h1><ul>$html</ul></body></html>"
+        return $this->render('livre/index.html.twig', [
+            'livres' => self::LIVRES,
+        ]);
+    }
+
+    #[Route('/recents', name: '_recents', methods: ['GET'])]
+    public function recents(): Response
+    {
+        $recents = array_filter(
+            self::LIVRES,
+            fn(array $livre) => $livre['annee'] >= 2000
         );
+        return $this->render('livre/recents.html.twig', [
+            'livres' => $recents,
+        ]);
     }
 
     #[Route('/{id}', name: '_show', requirements: ['id' => '\d+'], methods: ['GET'])]
@@ -46,10 +57,9 @@ final class LivreController extends AbstractController
             throw $this->createNotFoundException('Livre introuvable');
         }
 
-        $titre = htmlspecialchars(self::LIVRES[$id]['titre']);
-        $auteur = htmlspecialchars(self::LIVRES[$id]['auteur']);
-        $annee = htmlspecialchars(self::LIVRES[$id]['annee']);
-        return new Response("<html><body><h1>" . htmlspecialchars($titre) . "</h1><p>De " . htmlspecialchars($auteur) . "</p><p>En $annee</p></body></html>");
+        return $this->render('livre/show.html.twig', [
+            'livre' => self::LIVRES[$id],
+        ]);
     }
 
     #[Route('/api', name: '_api', methods: ['GET'])]
