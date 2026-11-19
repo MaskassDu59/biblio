@@ -10,6 +10,7 @@
             <th>Auteur</th>
             <th>Année</th>
             <th>Catégorie</th>
+            <th>Disponibilité</th>
         </tr>
 
         {% for livre in livres %}
@@ -24,6 +25,13 @@
                         Moderne
                     {% else %}
                         Classique
+                    {% endif %}
+                </td>
+                <td>
+                    {% if livre.disponible === true %}
+                        Disponible
+                    {% else %}
+                        Emprunté
                     {% endif %}
                 </td>
             </tr>
