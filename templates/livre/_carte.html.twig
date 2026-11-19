@@ -4,7 +4,7 @@
             <h2 class"card-title">
                 <a href="{{ path('app_livre_show', {id: livre.id}) }}">{{ livre.titre }}</a>
             </h2>
-            <p class="card-texte">{{ livre.auteur }}, {{ livre.annee }}</p>
+            <p class="card-texte">{{ livre.auteur.nom }}, {{ livre.annee }}</p>
         </div>
     </div>
 </article>

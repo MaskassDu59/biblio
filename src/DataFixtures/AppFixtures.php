@@ -42,12 +42,7 @@ class AppFixtures extends Fixture
         }
         $donnees = [
             ['Dune', 1965, 'Frank Herbert', ['Roman', 'Science-fiction']],
-            [
-                'Persepolis',
-                2000,
-                'Marjane Satrapi',
-                ['Bande dessinée', 'Autobiographie']
-            ],
+            ['Persepolis', 2000, 'Marjane Satrapi', ['Bande dessinée', 'Autobiographie']],
             ['Les Misérables', 1862, 'Victor Hugo', ['Roman', 'Historique']],
             ['Notre-Dame de Paris', 1831, 'Victor Hugo', ['Roman', 'Historique']],
             ['Germinal', 1885, 'Émile Zola', ['Roman']],
