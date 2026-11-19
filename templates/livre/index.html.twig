@@ -29,4 +29,10 @@
             </tr>
         {% endfor %}
     </table>
+
+    <form method="post" action="{{ path('app_livre_exemple') }}">
+        <button type="submit" class="btn btn-primary">
+            Ajouter un livre d'exemple
+        </button>
+    </form>
 {% endblock %}

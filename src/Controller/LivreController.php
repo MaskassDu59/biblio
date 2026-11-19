@@ -69,4 +69,26 @@ final class LivreController extends AbstractController
             "<html><body><h1>Livres de l'année " . htmlspecialchars($annee) . "</h1><ul>$html</ul></body></html>"
         );
     }
+
+    #[Route('/exemple', name: '_exemple', methods: ['POST'])]
+    public function exemple(EntityManagerInterface $em): Response
+    {
+        $livre = new Livre();
+        $livre->setTitre('Le Petit Prince');
+        $livre->setAuteur('Antoine de Saint-Exupéry');
+        $livre->setAnnee(1943);
+        $em->persist($livre);
+        $em->flush();
+
+        return $this->redirectToRoute('app_livre_show', ['id' => $livre->getId()]);
+    }
+
+    #[Route('/{id}/supprimer', name: '_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function delete(EntityManagerInterface $em, Livre $livre): Response
+    {
+        $em->remove($livre);
+        $em->flush();
+
+        return $this->redirectToRoute('app_livre_index');
+    }
 }

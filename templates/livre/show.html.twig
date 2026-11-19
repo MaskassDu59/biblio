@@ -7,6 +7,13 @@
     <h2>{{livre.auteur}}</h2>
     <h2>{{livre.annee}}</h2>
     <h3>{{livre.resume | default('Aucun résumé disponible')}}</h3>
+
+    <form method="post" action="{{ path('app_livre_delete', {id: livre.id}) }}">
+        <button type="submit" class="btn btn-danger">
+            Supprimer
+        </button>
+    </form>
+
     <br>
     <a href="{{ path('app_livre_index') }}">Retour</a>
 {% endblock %}
