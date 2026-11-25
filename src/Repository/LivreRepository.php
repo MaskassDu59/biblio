@@ -23,7 +23,7 @@ class LivreRepository extends ServiceEntityRepository
     public function findRecents(int $anneeMin): array
     {
         return $this->createQueryBuilder('l')
-            ->andWhere('l.annee = :anneeMin')
+            ->andWhere('l.annee >= :anneeMin')
             ->setParameter('anneeMin', $anneeMin)
             ->orderBy('l.annee', 'ASC')
             ->getQuery()
