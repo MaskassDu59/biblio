@@ -16,7 +16,7 @@
         {% for livre in livres %}
             <tr>
                 <td><a href="{{ path('app_livre_show', {id: livre.id}) }}">{{ livre.titre }}</a></td>
-                <td>{{livre.auteur.nom}}</td>
+                <td><a href="{{ path('app_auteur_show', {id: livre.auteur.id}) }}">{{ livre.auteur.nom }}</a></td>
                 <td>{{livre.annee}}</td>
                 <td>
                     {% if livre.annee >= 2000 %}

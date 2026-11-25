@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{auteur.nom}} - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h1>{{auteur.nom}} ({{auteur.livres | length}})</h1>
+
+    <h4>
+        Liste des livres : </br>
+        {% for livre in auteur.livres %}
+            <a href="{{ path('app_livre_show', {id: livre.id}) }}">{{ livre.titre }}</a>
+        {% endfor %}
+    </h4>
+{% endblock %}

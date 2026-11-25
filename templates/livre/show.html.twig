@@ -12,7 +12,9 @@
         {% endif %}
     </h1>
 
-    <h2>{{livre.auteur.nom}} - {{livre.annee}}</h2>
+    <h2>
+        <a href="{{ path('app_auteur_show', {id: livre.auteur.id}) }}">{{livre.auteur.nom}}</a> - {{livre.annee}}
+    </h2>
     <h4>
         {% for genre in livre.genres %}
             {{ genre.nom }}{% if not loop.last %}, {% endif %}

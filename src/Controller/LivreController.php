@@ -6,6 +6,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Livre;
+use App\Entity\Auteur;
+use App\Entity\Genre;
 use App\Repository\LivreRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -47,8 +49,9 @@ final class LivreController extends AbstractController
         $donnees = array_map(fn(Livre $livre) => [
             'id' => $livre->getId(),
             'titre' => $livre->getTitre(),
-            'auteur' => $livre->getAuteur(),
+            'auteur' => $livre->getAuteur()->getNom(),
             'annee' => $livre->getAnnee(),
+            'genres' => $livre->getGenres()->map(fn (Genre $g) => $g->getNom())->getValues()
         ], $repo->findAll());
 
         return $this->json($donnees);
@@ -74,8 +77,11 @@ final class LivreController extends AbstractController
     public function exemple(EntityManagerInterface $em): Response
     {
         $livre = new Livre();
+        $auteur = new Auteur();
+        
         $livre->setTitre('Le Petit Prince');
-        $livre->setAuteur('Antoine de Saint-Exupéry');
+        $auteur->setNom('Antoine de Saint-Exupéry');
+        $livre->setAuteur($auteur);
         $livre->setAnnee(1943);
         $em->persist($livre);
         $em->flush();
