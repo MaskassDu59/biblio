@@ -11,25 +11,26 @@ use App\Entity\Genre;
 use App\Repository\LivreRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 
 #[Route('/livres', name: 'app_livre')]
 final class LivreController extends AbstractController
 {
     #[Route('', name: '_index', methods: ['GET'])]
-    public function index(LivreRepository $repo): Response
+    public function index(LivreRepository $repo, Request $request): Response
     {
+        $q = trim((string) $request->query->get('q', ''));
         return $this->render('livre/index.html.twig', [
-            'livres' => $repo->findBy([], ['titre' => 'ASC']),
+            'livres' => $repo->rechercher($q),
+            'q' => $q,
         ]);
     }
 
     #[Route('/recents', name: '_recents', methods: ['GET'])]
     public function recents(LivreRepository $repo): Response
     {
-        $recents = array_filter(
-            $repo->findAll(),
-            fn(Livre $livre) => $livre->getAnnee() >= 2000
-        );
+        $recents = $repo->findRecents(2000);
+
         return $this->render('livre/recents.html.twig', [
             'livres' => $recents,
         ]);
@@ -51,7 +52,7 @@ final class LivreController extends AbstractController
             'titre' => $livre->getTitre(),
             'auteur' => $livre->getAuteur()->getNom(),
             'annee' => $livre->getAnnee(),
-            'genres' => $livre->getGenres()->map(fn (Genre $g) => $g->getNom())->getValues()
+            'genres' => $livre->getGenres()->map(fn(Genre $g) => $g->getNom())->getValues()
         ], $repo->findAll());
 
         return $this->json($donnees);
@@ -78,7 +79,7 @@ final class LivreController extends AbstractController
     {
         $livre = new Livre();
         $auteur = new Auteur();
-        
+
         $livre->setTitre('Le Petit Prince');
         $auteur->setNom('Antoine de Saint-Exupéry');
         $livre->setAuteur($auteur);

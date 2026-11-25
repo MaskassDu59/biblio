@@ -16,28 +16,42 @@ class LivreRepository extends ServiceEntityRepository
         parent::__construct($registry, Livre::class);
     }
 
-//    /**
-//     * @return Livre[] Returns an array of Livre objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('l')
-//            ->andWhere('l.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('l.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    //    /**
+    //     * @return Livre[] Returns an array of Livre objects
+    //     */
 
-//    public function findOneBySomeField($value): ?Livre
-//    {
-//        return $this->createQueryBuilder('l')
-//            ->andWhere('l.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    public function findRecents(int $anneeMin): array
+    {
+        return $this->createQueryBuilder('l')
+            ->andWhere('l.annee = :anneeMin')
+            ->setParameter('anneeMin', $anneeMin)
+            ->orderBy('l.annee', 'ASC')
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+
+    public function findAllAvecAuteur(): array
+    {
+        return $this->createQueryBuilder('l')
+            ->leftJoin('l.auteur', 'a')
+            ->addSelect('a')
+            ->orderBy('l.titre', 'ASC')
+            ->getQuery()
+            ->getResult()
+        ;
+    }
+
+    public function rechercher(string $q): array
+    {
+        return $this->createQueryBuilder('l')
+            ->andWhere('l.titre LIKE :q')
+            ->setParameter('q', "%$q%")
+            ->leftJoin('l.auteur', 'a')
+            ->addSelect('a')
+            ->orderBy('l.titre', 'ASC')
+            ->getQuery()
+            ->getResult()
+        ;
+    }
 }

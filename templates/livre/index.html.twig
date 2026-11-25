@@ -4,6 +4,12 @@
 
 {% block body %}
     <h1>Livres ({{livres | length}})</h1>
+
+    <form method="get" action="{{ path('app_livre_index') }}">
+        <input type="search" name="q" value="{{ q }}" placeholder="Titre">
+        <button type="submit">Rechercher</button>
+    </form>
+
     <table>
         <tr>
             <th>Titre</th>
