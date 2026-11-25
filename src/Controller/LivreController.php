@@ -74,6 +74,14 @@ final class LivreController extends AbstractController
         );
     }
 
+    #[Route('/genre/{id}', name: '_genre', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function genre(Genre $genre): Response
+    {
+        return $this->render('livre/genre.html.twig', [
+            'genre' => $genre,
+        ]);
+    }
+
     #[Route('/exemple', name: '_exemple', methods: ['POST'])]
     public function exemple(EntityManagerInterface $em): Response
     {

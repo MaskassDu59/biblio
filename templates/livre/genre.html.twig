@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ genre.nom }}{% endblock %}
+
+{% block body %}
+    <h1>Genre : {{ genre.nom }}</h1>
+
+    <ul>
+        {% for livre in genre.livres %}
+            <li>
+                <a href="{{ path('app_livre_show', {id: livre.id}) }}">{{ livre.titre }}</a>
+            </li>
+        {% else %}
+            <li>Aucun livre dans ce genre.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

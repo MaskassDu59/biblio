@@ -17,7 +17,7 @@
     </h2>
     <h4>
         {% for genre in livre.genres %}
-            {{ genre.nom }}{% if not loop.last %}, {% endif %}
+            <a href="{{ path('app_livre_genre', {id: genre.id}) }}">{{ genre.nom }}</a>{% if not loop.last %}, {% endif %}
             {% else %}
                 Aucun
         {% endfor %}
