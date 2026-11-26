@@ -28,6 +28,7 @@ class Livre
     private ?int $annee = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Assert\Length(max: 1000)]
     private ?string $resume = null;
 
     #[ORM\Column]
