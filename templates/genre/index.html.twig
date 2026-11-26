@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Genre{% endblock %}
+{% block title %}Genres{% endblock %}
 
 {% block body %}
     <h1>Genres</h1>
@@ -8,17 +8,15 @@
     <table class="table">
         <thead>
             <tr>
-                <th>Nom</th>
-                <th>Action(s)</th>
+                <th>Libellé</th>
+                <th>Nombre de livre de ce genre</th>
             </tr>
         </thead>
         <tbody>
         {% for genre in genres %}
             <tr>
-                <td>{{ genre.nom }}</td>
-                <td>
-                    <a href="{{ path('app_genre_show', {'id': genre.id}) }}">Voir</a>
-                </td>
+                <td><a href="{{ path('app_genre_show', {'id': genre.id}) }}">{{ genre.nom }}</a></td>
+                <td>{{ genre.livres | length }}</td>
             </tr>
         {% else %}
             <tr>
@@ -28,5 +26,9 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_genre_new') }}">En créer un</a>
+    <form>
+        <button type="submit" class="btn btn-primary">
+            <a href="{{ path('app_genre_new') }}" class="btn btn-primary">En créer un</a>
+        </button>
+    </form>
 {% endblock %}

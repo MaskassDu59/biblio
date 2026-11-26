@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Auteur index{% endblock %}
+{% block title %}Auteurs{% endblock %}
 
 {% block body %}
     <h1>Auteurs</h1>
@@ -8,17 +8,15 @@
     <table class="table">
         <thead>
             <tr>
-                <th>Nom</th>
-                <th>Action(s)</th>
+                <th>Prénom / Nom</th>
+                <th>Nombre de livre écrit</th>
             </tr>
         </thead>
         <tbody>
         {% for auteur in auteurs %}
             <tr>
-                <td>{{ auteur.nom }}</td>
-                <td>
-                    <a href="{{ path('app_auteur_show', {'id': auteur.id}) }}">Voir</a>
-                </td>
+                <td><a href="{{ path('app_auteur_show', {'id': auteur.id}) }}">{{ auteur.nom }}</a></td>
+                <td>{{ auteur.livres | length }}</td>
             </tr>
         {% else %}
             <tr>
@@ -28,5 +26,9 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_auteur_new') }}">En ajouter un</a>
+    <form>
+        <button type="submit" class="btn btn-primary">
+            <a href="{{ path('app_auteur_new') }}" class="btn btn-primary">En ajouter un</a>
+        </button>
+    </form>
 {% endblock %}
