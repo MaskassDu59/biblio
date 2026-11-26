@@ -6,15 +6,16 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Auteur;
+use App\Repository\AuteurRepository;
 
 #[Route('/auteur', name: 'app_auteur')]
 final class AuteurController extends AbstractController
 {
     #[Route('', name: '_index', methods: ['GET'])]
-    public function index(): Response
+    public function index(AuteurRepository $auteurRepository): Response
     {
         return $this->render('auteur/index.html.twig', [
-            'controller_name' => 'AuteurController',
+            'auteurs' => $auteurRepository->findAll(),
         ]);
     }
 

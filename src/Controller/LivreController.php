@@ -6,7 +6,6 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Livre;
-use App\Entity\Auteur;
 use App\Entity\Genre;
 use App\Repository\LivreRepository;
 use App\Form\LivreType;
