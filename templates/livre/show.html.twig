@@ -29,11 +29,11 @@
 
     <br>
 
-    <form method="post" action="{{ path('app_livre_delete', {id: livre.id}) }}">
-        <button type="submit" class="btn btn-danger">
-            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livre.id) }}">Supprimer
-        </button>
+    <form method="post" action="{{ path('app_livre_delete', {'id': livre.id}) }}" onsubmit="return confirm('T'es sûr de le supprimer ?');";>
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livre.id) }}">
+        <button class="btn">Supprimer</button>
     </form>
+
 
     <br>
     <a href="{{ path('app_livre_index') }}">Retour</a>

@@ -22,6 +22,7 @@ class LivreType extends AbstractType
             ->add('auteur', EntityType::class, [
                 'class' => Auteur::class,
                 'choice_label' => 'nom',
+                'placeholder' => 'Choisissez un auteur',
             ])
             ->add('genres', EntityType::class, [
                 'class' => Genre::class,

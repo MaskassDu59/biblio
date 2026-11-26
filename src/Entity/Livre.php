@@ -35,6 +35,7 @@ class Livre
 
     #[ORM\ManyToOne(inversedBy: 'livres')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull]
     private ?Auteur $auteur = null;
 
     /**
