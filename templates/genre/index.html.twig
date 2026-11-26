@@ -16,7 +16,6 @@
         <tbody>
         {% for genre in genres %}
             <tr>
-                <td>{{ genre.id }}</td>
                 <td>{{ genre.nom }}</td>
                 <td>
                     <a href="{{ path('app_genre_show', {'id': genre.id}) }}">Voir</a>
