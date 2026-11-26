@@ -16,7 +16,10 @@ class LivreType extends AbstractType
     {
         $builder
             ->add('titre')
-            ->add('annee', null, ['label' => 'Année'])
+            ->add('annee', null, [
+                'label' => 'Année',
+                'help' => 'Année de première publication',
+                ])
             ->add('resume', null, ['label' => 'Résumé'])
             ->add('disponible')
             ->add('auteur', EntityType::class, [
