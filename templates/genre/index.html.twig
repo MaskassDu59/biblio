@@ -9,7 +9,7 @@
         <thead>
             <tr>
                 <th>Nom</th>
-                <th>Actions</th>
+                <th>Action(s)</th>
             </tr>
         </thead>
         <tbody>
@@ -18,7 +18,6 @@
                 <td>{{ genre.nom }}</td>
                 <td>
                     <a href="{{ path('app_genre_show', {'id': genre.id}) }}">Voir</a>
-                    <a href="{{ path('app_genre_edit', {'id': genre.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
