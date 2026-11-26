@@ -9,6 +9,7 @@ use App\Entity\Livre;
 use App\Entity\Auteur;
 use App\Entity\Genre;
 use App\Repository\LivreRepository;
+use App\Form\LivreType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -82,28 +83,51 @@ final class LivreController extends AbstractController
         ]);
     }
 
-    #[Route('/exemple', name: '_exemple', methods: ['POST'])]
-    public function exemple(EntityManagerInterface $em): Response
-    {
-        $livre = new Livre();
-        $auteur = new Auteur();
-
-        $livre->setTitre('Le Petit Prince');
-        $auteur->setNom('Antoine de Saint-Exupéry');
-        $livre->setAuteur($auteur);
-        $livre->setAnnee(1943);
-        $em->persist($livre);
-        $em->flush();
-
-        return $this->redirectToRoute('app_livre_show', ['id' => $livre->getId()]);
-    }
-
     #[Route('/{id}/supprimer', name: '_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function delete(EntityManagerInterface $em, Livre $livre): Response
+    public function delete(EntityManagerInterface $em, Livre $livre, Request $request): Response
     {
-        $em->remove($livre);
-        $em->flush();
+        $jeton = $request->getPayload()->getString('_token');
+        if ($this->isCsrfTokenValid('delete' . $livre->getId(), $jeton)) {
+            $em->remove($livre);
+            $em->flush();
+            $this->addFlash('success', 'Le livre a été supprimé.');
+        } else {
+            $this->addFlash('danger', 'Jeton invalide : le livre n\'a pas été supprimé.');
+        }
 
         return $this->redirectToRoute('app_livre_index');
+    }
+
+    #[Route('/nouveau', name: '_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $em): Response
+    {
+        $livre = new Livre();
+        $form = $this->createForm(LivreType::class, $livre);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($livre);
+            $em->flush();
+            $this->addFlash('success', 'Le livre a été ajouté.');
+            return $this->redirectToRoute('app_livre_show', ['id' => $livre->getId()]);
+        }
+        return $this->render('livre/new.html.twig', [
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}/modifier', name: '_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function edit(Request $request, EntityManagerInterface $em, Livre $livre): Response
+    {
+        $form = $this->createForm(LivreType::class, $livre);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+            $this->addFlash('success', 'Le livre a été modifié.');
+            return $this->redirectToRoute('app_livre_show', ['id' => $livre->getId()]);
+        }
+        return $this->render('livre/edit.html.twig', [
+            'form' => $form,
+            'livre' => $livre,
+        ]);
     }
 }

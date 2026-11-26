@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier « {{ livre.titre }} »{% endblock %}
+
+{% block body %}
+    {{ include('livre/_form.html.twig', {button_label: 'Mettre à jour'}) }}
+
+    <br>
+    <a href="{{ path('app_livre_index') }}">Retour</a>
+{% endblock %}

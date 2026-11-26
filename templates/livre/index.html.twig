@@ -44,9 +44,9 @@
         {% endfor %}
     </table>
 
-    <form method="post" action="{{ path('app_livre_exemple') }}">
+    <form>
         <button type="submit" class="btn btn-primary">
-            Ajouter un livre d'exemple
+            <a href="{{ path('app_livre_new') }}" class="btn btn-primary">Ajouter un livre</a>
         </button>
     </form>
 {% endblock %}

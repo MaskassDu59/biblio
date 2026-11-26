@@ -1,0 +1,10 @@
+{{ form_start(form) }}
+    {{ form_row(form.titre) }}
+    {{ form_row(form.annee) }}
+    {{ form_row(form.auteur) }}
+    {{ form_row(form.genres) }}
+    {{ form_row(form.resume) }}
+    <button type="submit" class="btn btn-primary">
+        {{ button_label|default('Enregistrer') }}
+    </button>
+{{ form_end(form) }}

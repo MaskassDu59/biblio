@@ -25,9 +25,13 @@
 
     <p>{{livre.resume | default('Aucun résumé disponible')}}</p>
 
+    <a href="{{ path('app_livre_edit', {id: livre.id}) }}" class="btn btn-primary">Modifier</a>
+
+    <br>
+
     <form method="post" action="{{ path('app_livre_delete', {id: livre.id}) }}">
         <button type="submit" class="btn btn-danger">
-            Supprimer
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livre.id) }}">Supprimer
         </button>
     </form>
 
