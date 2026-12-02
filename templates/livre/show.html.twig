@@ -25,14 +25,18 @@
 
     <p>{{livre.resume | default('Aucun résumé disponible')}}</p>
 
-    <a href="{{ path('app_livre_edit', {id: livre.id}) }}" class="btn btn-primary">Modifier</a>
+    {% if is_granted('ROLE_BIBLIOTHECAIRE') %}
+        <a href="{{ path('app_livre_edit', {id: livre.id}) }}" class="btn btn-primary">Modifier</a>
+    {% endif %}
 
     <br>
 
-    <form method="post" action="{{ path('app_livre_delete', {'id': livre.id}) }}" onsubmit="return confirm('Sûr de le supprimer ?');";>
-        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livre.id) }}">
-        <button class="btn">Supprimer</button>
-    </form>
+    {% if is_granted('ROLE_BIBLIOTHECAIRE') %}
+        <form method="post" action="{{ path('app_livre_delete', {'id': livre.id}) }}" onsubmit="return confirm('Sûr de le supprimer ?');";>
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livre.id) }}">
+            <button class="btn">Supprimer</button>
+        </form>
+    {% endif %}
 
 
     <br>

@@ -4,14 +4,15 @@ namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use App\Entity\Livre;
 use App\Entity\Genre;
 use App\Repository\LivreRepository;
 use App\Form\LivreType;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 
 #[Route('/livres', name: 'app_livre')]
 final class LivreController extends AbstractController
@@ -83,6 +84,7 @@ final class LivreController extends AbstractController
     }
 
     #[Route('/{id}/supprimer', name: '_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_BIBLIOTHECAIRE')]
     public function delete(EntityManagerInterface $em, Livre $livre, Request $request): Response
     {
         $jeton = $request->getPayload()->getString('_token');
@@ -98,6 +100,7 @@ final class LivreController extends AbstractController
     }
 
     #[Route('/nouveau', name: '_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_BIBLIOTHECAIRE')]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         $livre = new Livre();
@@ -115,6 +118,7 @@ final class LivreController extends AbstractController
     }
 
     #[Route('/{id}/modifier', name: '_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_BIBLIOTHECAIRE')]
     public function edit(Request $request, EntityManagerInterface $em, Livre $livre): Response
     {
         $form = $this->createForm(LivreType::class, $livre);

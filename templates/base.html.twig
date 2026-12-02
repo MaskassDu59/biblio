@@ -18,7 +18,9 @@
                     <div class="navbar-nav">
                         <a class="nav-link" href="{{ path('app_livre_index') }}">Livres</a>
                         <a class="nav-link" href="{{ path('app_auteur_index') }}">Auteurs</a>
-                        <a class="nav-link" href="{{ path('app_genre_index') }}">Genres</a>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a class="nav-link" href="{{ path('app_genre_index') }}">Genres</a>
+                        {% endif %}
                         <a class="nav-link" href="{{ path('app_livre_recents') }}">Récents</a>
                     </div>
                     <div class="navbar-nav ms-auto">

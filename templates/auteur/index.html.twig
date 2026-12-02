@@ -26,9 +26,11 @@
         </tbody>
     </table>
 
-    <form>
-        <button type="submit" class="btn btn-primary">
-            <a href="{{ path('app_auteur_new') }}" class="btn btn-primary">En ajouter un</a>
-        </button>
-    </form>
+    {% if is_granted('ROLE_BIBLIOTHECAIRE') %}
+        <form>
+            <button type="submit" class="btn btn-primary">
+                <a href="{{ path('app_auteur_new') }}" class="btn btn-primary">En ajouter un</a>
+            </button>
+        </form>
+    {% endif %}
 {% endblock %}

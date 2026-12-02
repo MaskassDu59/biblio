@@ -8,5 +8,4 @@
     {% for jour, heures in horaires %}
         <ul> {{jour}} : {{heures | default('Fermé')}}</ul>
     {% endfor %}
-    <a href="{{ path('app_livre_index') }}">Livres</a>
 {% endblock %}
