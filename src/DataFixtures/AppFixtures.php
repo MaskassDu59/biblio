@@ -7,11 +7,31 @@ use Doctrine\Persistence\ObjectManager;
 use App\Entity\Livre;
 use App\Entity\Auteur;
 use App\Entity\Genre;
+use App\Entity\User;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(
+        private UserPasswordHasherInterface $hasher,
+    ) {}
+
     public function load(ObjectManager $manager): void
     {
+        $comptes = [
+            ['admin@biblio.fr', ['ROLE_ADMIN']],
+            ['biblio@biblio.fr', ['ROLE_BIBLIOTHECAIRE']],
+            ['lecteur@biblio.fr', []],
+        ];
+        
+        foreach ($comptes as [$email, $roles]) {
+            $user = new User();
+            $user->setEmail($email);
+            $user->setRoles($roles);
+            $user->setPassword($this->hasher->hashPassword($user, 'motdepasse'));
+            $manager->persist($user);
+        }
+
         $auteurs = [];
         $noms = [
             'Frank Herbert',

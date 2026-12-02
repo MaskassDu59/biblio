@@ -21,6 +21,14 @@
                         <a class="nav-link" href="{{ path('app_genre_index') }}">Genres</a>
                         <a class="nav-link" href="{{ path('app_livre_recents') }}">Récents</a>
                     </div>
+                    <div class="navbar-nav ms-auto">
+                        {% if app.user %}
+                            <span class="navbar-text me-3">{{ app.user.userIdentifier }}</span>
+                            <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
+                        {% else %}
+                            <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
+                        {% endif %}
+                    </div>
             </div>
         </nav>
         <main class="container">
